@@ -16,7 +16,7 @@ If you hold `Ctrl` (or `Meta`) key when clicking, the songs are enqueue, but the
 
 ## Some remarks about folders displayed
 * If a folder on your file hierarchy does not contains any songs, it'll not appear in the interface (since no songs refer to it).
-* Only one folder is expanded at a time. This prevent cluttering the interface will many object and slow the page down.
+* Only one folder is expanded at a time. This prevent cluttering the interface will many object and slowing the page down.
 * Similarly, no virtual scrolling is being used in this page (not required)
-* The current view mode (mosaic or list) does not do anything. It might be removed in the future.
+* The current view mode (mosaic or list) does not do anything. It might be removed in the future unless someone wants to implement another browsing mode.
 
