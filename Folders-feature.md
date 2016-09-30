@@ -12,7 +12,7 @@ When you click on the folder section on the sidebar, this interface shows up:
 ![Folder interface](http://i.imgur.com/M08eb1M.png)
 
 Each folder have 2 buttons: *THIS* and *ALL*. *THIS* select all songs in the current folder and enqueue them for playing. *ALL* selects all songs in the current folder and all its subfolders and enqueue them for playing.
-If you hold `Ctrl` (or `Meta`) key when clicking, the songs are enqueue, but the play does not start immediately.
+If you hold `Ctrl` (or `Meta`) key when clicking, the songs are enqueued, but the play does not start immediately, else they replace the current playing queue.
 
 ## Some remarks about folders displayed
 * If a folder on your file hierarchy does not contains any songs, it'll not appear in the interface (since no songs refer to it).
