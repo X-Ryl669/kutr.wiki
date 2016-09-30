@@ -5,7 +5,7 @@ When songs are scanned by **kutr**, the following algorithm applies:
 1. Each song is searched for tags (ID3v1, ID3v2, etc...). ID3v2 is preferred other ID3v1.
 2. Each tag that's being used is converted from HTML entities (like &amp; &gt; etc...) to their respective UTF-8 encoding
 3. A `compilation` tag is set if it does exists already, or if a tag `part_of_a_compilation` exists, or if a `albumartist` tag exists and is different from `artist` tag.
-4. Then a file called `.virtual-album` is searched in the current songs folder. If found, the folder name is replacing the `album` tag (explaination below)
+4. Then, a file called `.virtual-album` is searched in the current songs folder. If found, the folder name is replacing the `album` tag (explaination below)
 5. Finally, if both `album` tag and `artist` tag exist, an album with the same name is looked up in the database. If this album's path is the same as the current song, and its `artist` tag differs, then the album is marked as a compilation automatically.
 
 ## What does it mean ?
