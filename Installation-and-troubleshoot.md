@@ -27,7 +27,7 @@ I recommend you set up the user and password you want, not the one in this tutor
 ```
 $ sudo apt-get install nginx-full
 $ sudo nano /etc/nginx/sites-available/music.domain.com
-Copy and paste this, adapting to your domain name:
+Copy and paste this, adapting to your domain name and path:
 --- COPY BELOW
 server {
     listen       80;
