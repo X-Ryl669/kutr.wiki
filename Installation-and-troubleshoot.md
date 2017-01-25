@@ -37,6 +37,10 @@ server {
     access_log /path/to/your/logs/kutr.access.log;
     error_log /path/to/your/logs/kutr.error.log;
     index index.php;
+    gzip            on;
+    gzip_types      text/plain text/css application/x-javascript text/xml application/xml application/xml+rss text/javascript application/json;
+    gzip_comp_level 9;
+
 
   # Whitelist only index.php, robots.txt, and those start with public/ or api/
   if ($request_uri !~ ^/$|index\.php|loginRedir\.php|robots\.txt|api/|public/) {
@@ -91,6 +95,7 @@ DB_HOST=127.0.0.1
 DB_DATABASE=koel
 DB_USERNAME=koel-db-user
 DB_PASSWORD=koel-pass
+STREAMING_METHOD=x-accel-redirect
 $ npm install -g yarn
 $ npm install -g gulp
 $ yarn install
