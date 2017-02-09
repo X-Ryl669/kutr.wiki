@@ -37,3 +37,94 @@ If the email and password is found in the user's database, then the application 
 From there, you'll replace the `<TOKEN>` part in the `Authorization: Bearer <TOKEN>` with the one returned.
 
 Logout happens when calling `/api/me` with `DELETE` verb.
+
+# Hierarchy data format (**Kutr only**)
+When asking for the folder hierarchy via a `GET` `/api/hierarchy`, you'll receive a recursive JSON encoded object containing the list of folder and songs.
+
+In order to limit the data to the minimum, the format is laid out like this, starting from the root item whose name is `Media Library`.
+Basic item in the recursive set:
+```
+{ 
+   "name" : "Folder name encoded in UTF-8 (or song title in UTF-8 for songs)",
+   "songId" : "The song ID if this item refers to a song",
+   "children" : [
+      <more items here if this items refers to a folder>
+   ]
+}
+```
+This recursive structure is easy to parse.
+
+# Data format
+The main application data is received via a `GET` `/api/data`.
+You'll receive a JSON serialized object like this one (comments are between <>):
+```
+{
+   "genres": [
+     <Kutr only>
+     { "id" : xxx <The genre identifier as integer>,
+       "name" : "Genre name for this id"
+     },
+     <... for all genres ...>
+   ],
+   "artists": [
+     { "id" : xxx <The artist identifier as integer>,
+       "name" : "The artist name in UTF-8",
+       "image": "The cover file name (URL to the picture)" or null,
+       "albums": [ 
+          { "id" : xxx <The album identifier as integer>,
+            "artist_id" : xxx <The same identifier as the artist above, an album can have multiple artist>
+            "name": "The album name in UTF-8",
+            "year": xxx <The album year as integer or null>,
+            "cover": "The cover file name (URL to the picture)" or null,
+            "is_compilation": true / false,
+            "created_at" : <This field should be removed>
+            "songs" : [
+               { "id" : "song id as string",
+                 "album_id": xxx <The same identifier as the album above>,
+                 "contributing_artist_id": null or xxx,
+                 "genre_id": xxx,
+                 "title": "song title",
+                 "length": <duration of songs in seconds (floating point value) >,
+                 "track": xxx <The track number on the album>,
+                 "disc": xxx or null <The disc number on the album>,
+                 "created_at": <This field should be removed>
+               }
+            ]
+          }
+       ]
+     }
+   ],
+   "settings":
+      { "media_path": "/path/to/your/Music"
+   },
+   "playlists": [
+      <TODO document this>
+   ],
+   "interactions": [
+      { "song_id": "some songs id",
+        "liked": true / false,
+        "play_count": xxx <The number of times the song was played>
+      },
+      <... for all songs played... >
+   ],
+   "users": [
+      { "id": xxx <The user id as integer>, 
+        "name": "User name",
+        "email": "User email", 
+        "is_admin": true / false, 
+        "preferences": 
+           { "lastfm_session_key": "hidden"},
+      }
+   ],
+   "currentUser": 
+      { <copy of the currently logged-in user object>
+      },
+   "useLastfm": true/false,
+   "useYouTube": true/false,
+   "useiTunes": true/false,
+   "allowDownload": true/false,
+   "cdnUrl": "your server or CDN URL",
+   "currentVersion": "vX.Y.Z",
+   "latestVersion": "vX.Y.T"
+}
+```
