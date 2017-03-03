@@ -46,9 +46,9 @@ Basic item in the recursive set:
 ```
 { 
    "name" : "Folder name encoded in UTF-8 (or song title in UTF-8 for songs)",
-   "songId" : "The song ID if this item refers to a song",
+   "song_id" : "The song ID if this item refers to a song (else the key is not present)",
    "children" : [
-      <more items here if this items refers to a folder>
+      <more items here if this items refers to a folder (else the key is not present)>
    ]
 }
 ```
